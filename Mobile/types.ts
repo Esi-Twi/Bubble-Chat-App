@@ -1,6 +1,7 @@
 import { Router } from "expo-router";
 import { ReactNode } from "react";
 import {
+    StyleProp,
     TextInput,
     TextInputProps,
     TextProps,
@@ -47,12 +48,13 @@ export type BackButtonProps = {
 }
 
 export type InputProps = {
-    icon?: React.ReactNode;
+    icon?: string;
     containerStyle?: ViewStyle;
-    // inputStyle?: TextStyle | undefined;
     inputStyle?: ViewStyle | undefined;
-    // inputRef?: any;
-    inputRef?: React.RefObject<TextInput>;
+    inputRef?: StyleProp<Textstyle> | undefined;
+    secureTextEntry?: boolean;
+    placeholder?: string;
+    onChangeText?: (text: string) => void;
 }
 
 export type UserProps = {

@@ -27,13 +27,11 @@ export type registerDTO = {
     email: string, 
     password: string, 
     name: string, 
-    avatar: string, 
-    res: Response
+    avatar: string
 }
 
 export type loginDTO = {
     email: string,
     password: string,
-    res: Response
 }
 

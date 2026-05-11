@@ -1,4 +1,4 @@
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import React, { useRef, useState } from 'react'
 import ScreenWrapper from '@/components/ScreenWrapper'
 import Typo from '@/components/Typo'
@@ -7,6 +7,8 @@ import BackButton from '@/components/BackButton'
 import Input from '@/components/Input'
 import Button from '@/components/Button'
 import { useRouter } from 'expo-router'
+import { useAuth } from '@/contexts/auth.context'
+
 
 const register = () => {
     const nameRef = useRef("")
@@ -14,11 +16,25 @@ const register = () => {
     const passwordRef = useRef("")
     const [isLoading, setIsLoading] = useState(false)
     const router = useRouter()
+    const { signUp } = useAuth()
 
     const handleSubmit = async () => {
         if (!emailRef.current || !passwordRef.current || !nameRef.current) {
             Alert.alert("Sign Up", "Please fill all the fields")
             return;
+        }
+
+        try {
+            setIsLoading(true)
+            await signUp(emailRef.current, passwordRef.current, nameRef.current,"")
+            
+        } catch (error: any) {
+            // Alert.alert("Registration Error ", error.message)
+            alert(error.message)
+            console.log("registration error", error);
+            
+        } finally {
+            setIsLoading(false)
         }
     }
 
@@ -38,7 +54,7 @@ const register = () => {
                         icon="person-outline"
                         placeholder={"Enter your name"}
                         onChangeText={(value: string) => {
-                            console.log("name", value);
+                            nameRef.current = value
                         }}
                     />
 
@@ -47,7 +63,7 @@ const register = () => {
                         placeholder={"Enter your email"}
                         containerStyle={{ marginVertical: 15 }}
                         onChangeText={(value: string) => {
-                            console.log("email", value);
+                            emailRef.current = value
                         }}
                     />
 
@@ -56,7 +72,7 @@ const register = () => {
                         secureTextEntry
                         placeholder={"Enter your password"}
                         onChangeText={(value: string) => {
-                            console.log("password", value);
+                            passwordRef.current = value
                         }}
                     />
 

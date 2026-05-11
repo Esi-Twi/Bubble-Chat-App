@@ -13,9 +13,9 @@ export const registerUser = async(req: Request, res: Response):Promise<void> => 
             })
         }
 
-        const result = await registerService({res, email ,password, name, avatar})
+        const result = await registerService(res, {email ,password, name, avatar})
 
-        res.status(200).json({
+         res.status(200).json({
             success: true, 
             msg: "User created successfully!!", 
             name: result.name,
@@ -44,7 +44,7 @@ export const loginUser = async (req: Request, res: Response):Promise<void> => {
             })
         }
 
-        const result = await loginService({ res, email, password })
+        const result = await loginService(res, {email, password })
 
         res.status(200).json({
             success: true,

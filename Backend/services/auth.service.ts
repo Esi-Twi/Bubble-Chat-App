@@ -4,21 +4,20 @@ import { loginDTO, registerDTO } from "../types";
 import { comparePassword, hashPassword } from "../utils/hashing";
 import { generateToken } from "../utils/token";
 
-export const registerService = async(input:registerDTO ) => {
-    let user = await User.findOne({email: input.email}); 
+export const registerService = async (res: Response, input: registerDTO) => {
+    let user = await User.findOne({ email: input.email });
     //check if user exists
-    if(user) {
-        input.res.status(500).json({
-            success: false,
-            msg: "User already exists"
-        })
+    if (user) {
+        throw new Error("User already exists");
     }
+    
+    
     //create new user
     user = new User({
-        email : input.email,
-        password : input.password, 
-        name : input.name, 
-        avatar: input.avatar || "", 
+        email: input.email,
+        password: input.password,
+        name: input.name,
+        avatar: input.avatar || "",
     })
 
     //hash password
@@ -29,31 +28,23 @@ export const registerService = async(input:registerDTO ) => {
     const token = generateToken(user)
 
     return {
-        name: user.name, 
-        email: user.email, 
+        name: user.name,
+        email: user.email,
         avatar: user.avatar,
         token
     }
 }
 
 
-export const loginService = async (input: loginDTO) => {
+export const loginService = async (res: Response, input: loginDTO) => {
     let user = await User.findOne({ email: input.email });
     if (!user) {
-        input.res.status(400).json({
-            success: false,
-            msg: "Invalid credentials"
-        })
-        return;
+        throw new Error("Invalid credentials");
     }
-    
+
     const isMatch = await comparePassword(input.password, user.password)
     if (!isMatch) {
-        input.res.status(400).json({
-            success: false,
-            msg: "Invalid credentials"
-        })
-        return;
+        throw new Error("Invalid credentials");
     }
 
     const token = generateToken(user)

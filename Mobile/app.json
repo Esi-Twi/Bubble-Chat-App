@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "ReactNativePrac",
-    "slug": "ReactNativePrac",
+    "name": "Bubbly Chat App",
+    "slug": "BubblyChatApp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "reactnativeprac",
+    "scheme": "bubblychatapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {

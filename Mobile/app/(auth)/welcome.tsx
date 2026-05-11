@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     image: {
         width: 250,
         height: 250,
-        borderRadius: "50%",
+        borderRadius: 125,
         marginTop: 80,
     }, 
     container: {

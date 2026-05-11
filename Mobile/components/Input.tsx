@@ -4,24 +4,36 @@ import { InputProps } from '@/types'
 import { Ionicons } from '@expo/vector-icons'
 import { colors } from '@/constants/themes'
 
-const Input = ( props: InputProps) => {
-    const [isFocused, setIsFocused] = useState(false)
+const Input = ({
+  icon,
+  containerStyle,
+  inputStyle,
+  inputRef,
+  ...textInputProps
+}: InputProps) => {
+  const [isFocused, setIsFocused] = useState(false);
 
   return (
-    <View style={[styles.inputContainer, props.containerStyle, isFocused && styles.primaryBorder]}>
-      <Ionicons name={props.icon} size={22} />
-      
-      <TextInput 
-        style={[styles.input, props.inputStyle]} 
+    <View
+      style={[
+        styles.inputContainer,
+        containerStyle,
+        isFocused && styles.primaryBorder,
+      ]}
+    >
+      <Ionicons name={icon} size={22} />
+
+      <TextInput
+        style={[styles.input, inputStyle]}
         placeholderTextColor={colors.neutral500}
-        ref={props.inputRef && props.inputRef} 
+        ref={inputRef}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        {...props}
+        {...textInputProps}
       />
-    </View> 
-  )
-}
+    </View>
+  );
+};
 
 
 export default Input
